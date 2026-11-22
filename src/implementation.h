@@ -15,7 +15,7 @@
 #else
 
 #define IMPLEMENTATION_NAME             "droid-vibrator"
-#define IMPLEMENTATION_DESCRIPTION      "Haptic feedback using Droid Vibrator HAL via libhybris"
+#define IMPLEMENTATION_DESCRIPTION      "Haptic feedback using the Droid Vibrator HAL"
 
 #endif
 

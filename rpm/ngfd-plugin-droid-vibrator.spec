@@ -1,5 +1,5 @@
 Name:       ngfd-plugin-droid-vibrator
-Summary:    Droid Vibrator HAL plugin for ngfd
+Summary:    Droid Vibrator HAL plugin for ngfd (AIDL IVibrator via libgbinder)
 Version:    1.4.2
 Release:    1
 License:    LGPLv2+
@@ -9,9 +9,7 @@ Requires:   ngfd >= 1.0
 BuildRequires:  cmake
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(ngf-plugin) >= 1.0
-BuildRequires:  pkgconfig(android-headers)
-BuildRequires:  pkgconfig(libvibrator)
-BuildRequires:  pkgconfig(libhardware)
+BuildRequires:  pkgconfig(libgbinder)
 Conflicts:  ngfd-plugin-native-vibrator
 
 %description
@@ -22,7 +20,7 @@ for the non-graphical feedback daemon.
 %setup -q -n %{name}-%{version}
 
 %build
-%cmake -DNATIVE_VIBRATOR=OFF
+%cmake -DNATIVE_VIBRATOR=OFF -DAIDL_VIBRATOR=ON
 make %{?_smp_mflags}
 
 %install
